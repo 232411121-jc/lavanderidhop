@@ -1,0 +1,636 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+#app{min-height:680px;display:flex;flex-direction:column;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary);font-family:var(--font-sans)}
+.sc{display:none;flex-direction:column;min-height:680px}.sc.on{display:flex}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.tb-logo{font-size:19px;font-weight:500;color:#0F6E56;display:flex;align-items:center;gap:8px}
+.tb-r{display:flex;gap:8px;align-items:center}
+.ib{width:34px;height:34px;border-radius:50%;border:0.5px solid var(--color-border-tertiary);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--color-text-primary);transition:.15s}
+.ib:hover{background:var(--color-background-secondary)}
+.av{width:34px;height:34px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;cursor:pointer;border:2px solid #9FE1CB}
+.sbar{font-size:11px;padding:4px 12px;text-align:center;font-weight:500}
+.sbar.ok{background:#E1F5EE;color:#085041}.sbar.wait{background:#faeeda;color:#854f0b}.sbar.fail{background:#fcebeb;color:#a32d2d}
+.bnav{display:flex;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary);padding:6px 0 2px}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;cursor:pointer;padding:4px;color:var(--color-text-secondary);font-size:10px;transition:.15s}
+.nb .ni{font-size:18px}.nb.on{color:#1D9E75}
+.btn{width:100%;padding:10px 14px;background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:14px;font-weight:500;cursor:pointer;transition:.15s}
+.btn:active{opacity:.85;transform:scale(.98)}
+.btn.sec{background:none;border:0.5px solid var(--color-border-secondary);color:var(--color-text-primary)}
+.btn.sm{width:auto;padding:6px 14px;font-size:12px}
+.btn.danger{background:#e24b4a}
+.btn.ghost{background:none;border:0.5px solid #5DCAA5;color:#0F6E56}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.f input,.f select,.f textarea{width:100%;padding:8px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:14px;outline:none;transition:.2s;font-family:var(--font-sans)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:#1D9E75}
+.f textarea{resize:none;min-height:60px}
+.err{font-size:12px;color:#e24b4a;text-align:center;margin-top:6px;min-height:14px}
+.ldt{font-size:12px;color:var(--color-text-secondary);text-align:center;margin-top:6px;min-height:14px}
+.badge{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.badge.new{background:#E1F5EE;color:#085041}
+.badge.hot{background:#FAECE7;color:#712B13}
+.badge.sale{background:#FAEEDA;color:#633806}
+.badge.pend{background:#faeeda;color:#854f0b}
+.badge.conf{background:#E1F5EE;color:#085041}
+.badge.env{background:#E6F1FB;color:#0C447C}
+.badge.done{background:#EAF3DE;color:#27500A}
+.badge.canc{background:#FCEBEB;color:#791F1F}
+
+#s-auth{background:var(--color-background-primary);align-items:center;justify-content:center;padding:2rem}
+.brand{text-align:center;margin-bottom:2rem}
+.brand-ico{width:72px;height:72px;background:#1D9E75;border-radius:22px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:34px}
+.brand-name{font-size:30px;font-weight:500;color:#1D9E75}
+.brand-sub{font-size:13px;color:var(--color-text-secondary);margin-top:4px}
+.auth-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;width:100%;max-width:340px}
+.tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.25rem}
+.tab{flex:1;padding:8px;font-size:14px;font-weight:500;background:none;border:none;cursor:pointer;color:var(--color-text-secondary);border-bottom:2px solid transparent;transition:.2s}
+.tab.on{color:#1D9E75;border-bottom-color:#1D9E75}
+
+#s-tienda{background:var(--color-background-tertiary)}
+.shop-scroll{flex:1;overflow-y:auto;padding:12px 12px 8px}
+.search-row{display:flex;gap:8px;margin-bottom:12px}
+.search-inp{flex:1;padding:8px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;outline:none;font-family:var(--font-sans)}
+.search-inp:focus{border-color:#1D9E75}
+.cat-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;margin-bottom:4px}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-btn{padding:6px 14px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);color:var(--color-text-secondary);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;transition:.15s}
+.cat-btn.on{background:#1D9E75;color:#fff;border-color:#1D9E75}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.prod-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:.15s}
+.prod-card:hover{border-color:#1D9E75}
+.prod-img{width:100%;height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;background:#E1F5EE}
+.prod-body{padding:10px}
+.prod-name{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.prod-cat{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.prod-price{font-size:15px;font-weight:500;color:#1D9E75;margin-top:6px}
+.prod-old{font-size:12px;color:var(--color-text-secondary);text-decoration:line-through;margin-left:4px}
+.add-btn{width:100%;padding:7px;background:#1D9E75;color:#fff;border:none;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;cursor:pointer;margin-top:8px;transition:.15s}
+.add-btn:active{opacity:.8;transform:scale(.97)}
+
+#s-detalle{background:var(--color-background-primary)}
+.det-scroll{flex:1;overflow-y:auto}
+.det-img{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:80px;background:#E1F5EE}
+.det-body{padding:14px}
+.det-name{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.det-price{font-size:22px;font-weight:500;color:#1D9E75;margin-top:6px}
+.det-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-top:10px}
+.det-features{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.feat{padding:4px 10px;border-radius:20px;font-size:12px;background:#E1F5EE;color:#085041;border:0.5px solid #9FE1CB}
+.qty-row{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
+.qty-btn{width:32px;height:32px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--color-text-primary);transition:.15s}
+.qty-btn:hover{background:var(--color-background-secondary)}
+.qty-num{font-size:16px;font-weight:500;color:var(--color-text-primary);min-width:24px;text-align:center}
+
+#s-carrito{background:var(--color-background-tertiary)}
+.cart-scroll{flex:1;overflow-y:auto;padding:12px}
+.cart-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.cart-ico{width:50px;height:50px;min-width:50px;border-radius:var(--border-radius-md);background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:24px}
+.cart-info{flex:1;min-width:0}
+.cart-name{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.cart-qty{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.cart-price{font-size:14px;font-weight:500;color:#1D9E75}
+.del-btn{background:none;border:none;cursor:pointer;font-size:16px;color:var(--color-text-secondary);padding:4px;transition:.15s}
+.del-btn:hover{color:#e24b4a}
+.cart-summary{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-top:4px}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0}
+.sum-row.total{font-size:15px;font-weight:500;border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;margin-top:4px}
+.sum-row .sum-val{color:#1D9E75}
+
+#s-pedidos{background:var(--color-background-tertiary)}
+.ped-scroll{flex:1;overflow-y:auto;padding:12px}
+.ped-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.ped-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ped-id{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.ped-date{font-size:11px;color:var(--color-text-secondary)}
+.ped-items{font-size:12px;color:var(--color-text-secondary);margin-bottom:8px;line-height:1.5}
+.ped-footer{display:flex;align-items:center;justify-content:space-between}
+.ped-total{font-size:15px;font-weight:500;color:#1D9E75}
+
+#s-perfil{background:var(--color-background-primary)}
+.prof-cover{height:80px;background:#1D9E75}
+.prof-body{padding:12px 16px;flex:1;overflow-y:auto}
+.prof-ava-w{width:68px;height:68px;border-radius:50%;background:#0F6E56;border:3px solid var(--color-background-primary);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500;color:#fff;margin-top:-38px;margin-bottom:8px}
+.prof-name{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.prof-sub{font-size:13px;color:var(--color-text-secondary)}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.info-row:last-child{border-bottom:none}
+.il{font-size:13px;color:var(--color-text-secondary)}.iv{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.stat-grid-sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat-sm{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.stat-sm-val{font-size:20px;font-weight:500;color:#1D9E75}
+.stat-sm-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--color-text-secondary);font-size:13px}
+.empty .ei{font-size:40px;margin-bottom:8px}
+
+#s-admin{background:var(--color-background-tertiary)}
+.admin-scroll{flex:1;overflow-y:auto;padding:12px}
+.admin-section{margin-bottom:16px}
+.sec-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.form-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:8px}
+.prod-list-item{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.pli-ico{width:38px;height:38px;min-width:38px;border-radius:var(--border-radius-md);background:#E1F5EE;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pli-info{flex:1;min-width:0}
+.pli-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.pli-price{font-size:12px;color:#1D9E75}
+.pli-del{background:none;border:none;cursor:pointer;font-size:14px;color:var(--color-text-secondary);padding:4px;transition:.15s}
+.pli-del:hover{color:#e24b4a}
+.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px}
+.sc-ico{font-size:22px;margin-bottom:6px}
+.sc-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.sc-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.sc-card.accent{background:#E1F5EE;border-color:#9FE1CB}
+.sc-card.accent .sc-val{color:#085041}
+</style>
+
+<h2 style="position:absolute;left:-9999px">BurbujApp — tienda de lavandería conectada a Firebase</h2>
+
+<div id="app">
+
+<div id="s-auth" class="sc on">
+  <div class="brand">
+    <div class="brand-ico" style="font-size:34px">🧺</div>
+    <div class="brand-name">BurbujApp</div>
+    <div class="brand-sub">Tu tienda de lavandería favorita</div>
+  </div>
+  <div class="auth-box">
+    <div class="tabs">
+      <button class="tab on" onclick="swTab('li')">Iniciar sesión</button>
+      <button class="tab" onclick="swTab('rg')">Registrarse</button>
+    </div>
+    <div id="f-li">
+      <div class="f"><label>Correo</label><input type="email" id="li-e" placeholder="tu@correo.com"/></div>
+      <div class="f"><label>Contraseña</label><input type="password" id="li-p" placeholder="••••••••"/></div>
+      <button class="btn" onclick="doLogin()">🧺 Entrar</button>
+    </div>
+    <div id="f-rg" style="display:none">
+      <div class="f"><label>Nombre completo</label><input type="text" id="rg-n" placeholder="Tu nombre"/></div>
+      <div class="f"><label>Teléfono</label><input type="text" id="rg-t" placeholder="+52 322 000 0000"/></div>
+      <div class="f"><label>Dirección</label><textarea id="rg-d" placeholder="Calle, colonia, ciudad..."></textarea></div>
+      <div class="f"><label>Correo</label><input type="email" id="rg-e" placeholder="tu@correo.com"/></div>
+      <div class="f"><label>Contraseña</label><input type="password" id="rg-p" placeholder="mínimo 6 caracteres"/></div>
+      <button class="btn" onclick="doReg()">Crear cuenta 🧺</button>
+    </div>
+    <div class="err" id="a-err"></div>
+    <div class="ldt" id="a-ld"></div>
+  </div>
+</div>
+
+<div id="s-tienda" class="sc">
+  <div class="tb">
+    <div class="tb-logo"><span style="font-size:18px">🧺</span>BurbujApp</div>
+    <div class="tb-r">
+      <button class="ib" onclick="goSc('carrito')" id="cart-ico" style="position:relative">🛒<span id="cart-badge" style="display:none;position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:#e24b4a;color:#fff;font-size:9px;font-weight:500;display:flex;align-items:center;justify-content:center">0</span></button>
+      <div class="av" id="top-av" onclick="goSc('perfil')">U</div>
+    </div>
+  </div>
+  <div id="db-bar" class="sbar wait">⏳ Conectando a Firebase...</div>
+  <div class="shop-scroll">
+    <div class="search-row">
+      <input class="search-inp" id="search-inp" placeholder="Buscar productos..." oninput="filterProds()"/>
+    </div>
+    <div class="cat-row" id="cat-row"></div>
+    <div id="prod-grid" class="prod-grid"></div>
+  </div>
+  <div class="bnav">
+    <button class="nb on" onclick="goSc('tienda')"><span class="ni">🏪</span>Tienda</button>
+    <button class="nb" onclick="goSc('carrito')"><span class="ni">🛒</span>Carrito</button>
+    <button class="nb" onclick="goSc('pedidos')"><span class="ni">📦</span>Pedidos</button>
+    <button class="nb" onclick="goSc('perfil')"><span class="ni">◎</span>Perfil</button>
+  </div>
+</div>
+
+<div id="s-detalle" class="sc">
+  <div class="tb">
+    <button class="ib" onclick="goSc('tienda')" style="font-size:18px">←</button>
+    <div style="font-size:14px;font-weight:500;color:var(--color-text-primary)">Detalle del producto</div>
+    <div style="width:34px"></div>
+  </div>
+  <div class="det-scroll">
+    <div class="det-img" id="det-img">🧴</div>
+    <div class="det-body">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+        <div class="det-name" id="det-name">—</div>
+        <span class="badge new" id="det-badge" style="white-space:nowrap">Nuevo</span>
+      </div>
+      <div class="det-price" id="det-price">$0</div>
+      <div class="det-desc" id="det-desc">—</div>
+      <div class="det-features" id="det-feats"></div>
+      <div class="qty-row">
+        <span style="font-size:13px;color:var(--color-text-secondary)">Cantidad:</span>
+        <button class="qty-btn" onclick="chgQty(-1)">−</button>
+        <span class="qty-num" id="det-qty">1</span>
+        <button class="qty-btn" onclick="chgQty(1)">+</button>
+      </div>
+      <button class="btn" onclick="addToCart()">Agregar al carrito 🛒</button>
+    </div>
+  </div>
+</div>
+
+<div id="s-carrito" class="sc">
+  <div class="tb">
+    <button class="ib" onclick="goSc('tienda')" style="font-size:18px">←</button>
+    <div class="tb-logo" style="font-size:16px">🛒 Mi carrito</div>
+    <div style="width:34px"></div>
+  </div>
+  <div class="cart-scroll">
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+  </div>
+</div>
+
+<div id="s-checkout" class="sc">
+  <div class="tb">
+    <button class="ib" onclick="goSc('carrito')" style="font-size:18px">←</button>
+    <div style="font-size:15px;font-weight:500">Finalizar pedido</div>
+    <div style="width:34px"></div>
+  </div>
+  <div style="padding:1rem;overflow-y:auto;flex:1">
+    <div class="f"><label>Dirección de entrega</label><textarea id="co-dir" placeholder="Calle, colonia, ciudad, CP..."></textarea></div>
+    <div class="f"><label>Método de pago</label>
+      <select id="co-pay">
+        <option value="efectivo">Efectivo al entregar</option>
+        <option value="transferencia">Transferencia bancaria</option>
+        <option value="tarjeta">Tarjeta (en entrega)</option>
+      </select>
+    </div>
+    <div class="f"><label>Notas del pedido</label><textarea id="co-notes" placeholder="Instrucciones, referencias..."></textarea></div>
+    <div id="co-resumen" style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px;margin-bottom:12px;font-size:13px;color:var(--color-text-secondary)">Calculando...</div>
+    <button class="btn" onclick="placeOrder()">Confirmar pedido 📦</button>
+    <div class="err" id="co-err"></div>
+  </div>
+</div>
+
+<div id="s-pedidos" class="sc">
+  <div class="tb"><div class="tb-logo"><span style="font-size:18px">📦</span>Mis pedidos</div><div class="tb-r"><button class="ib" onclick="loadPedidos()">↻</button></div></div>
+  <div class="ped-scroll" id="ped-list"><div class="empty"><div class="ei">📦</div>Cargando pedidos...</div></div>
+  <div class="bnav">
+    <button class="nb" onclick="goSc('tienda')"><span class="ni">🏪</span>Tienda</button>
+    <button class="nb" onclick="goSc('carrito')"><span class="ni">🛒</span>Carrito</button>
+    <button class="nb on" onclick="goSc('pedidos')"><span class="ni">📦</span>Pedidos</button>
+    <button class="nb" onclick="goSc('perfil')"><span class="ni">◎</span>Perfil</button>
+  </div>
+</div>
+
+<div id="s-perfil" class="sc">
+  <div class="prof-cover"></div>
+  <div class="prof-body">
+    <div class="prof-ava-w" id="pr-av">U</div>
+    <div class="prof-name" id="pr-nm">—</div>
+    <div class="prof-sub" id="pr-sub">—</div>
+    <div class="stat-grid-sm">
+      <div class="stat-sm"><div class="stat-sm-val" id="pr-npeds">0</div><div class="stat-sm-lbl">Pedidos</div></div>
+      <div class="stat-sm"><div class="stat-sm-val" id="pr-spend">$0</div><div class="stat-sm-lbl">Gastado</div></div>
+      <div class="stat-sm"><div class="stat-sm-val" id="pr-cart">0</div><div class="stat-sm-lbl">En carrito</div></div>
+    </div>
+    <div style="margin:4px 0 14px">
+      <div class="info-row"><span class="il">Correo</span><span class="iv" id="pr-email">—</span></div>
+      <div class="info-row"><span class="il">Teléfono</span><span class="iv" id="pr-tel">—</span></div>
+      <div class="info-row"><span class="il">Dirección</span><span class="iv" id="pr-dir" style="text-align:right;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">—</span></div>
+      <div class="info-row"><span class="il">Miembro desde</span><span class="iv" id="pr-since">—</span></div>
+    </div>
+    <button class="btn ghost" onclick="CU.role==='admin'?goSc('admin'):null" id="admin-btn" style="display:none;margin-bottom:8px">Panel de admin ⚙️</button>
+    <button class="btn danger" onclick="doLogout()">Cerrar sesión</button>
+  </div>
+  <div class="bnav">
+    <button class="nb" onclick="goSc('tienda')"><span class="ni">🏪</span>Tienda</button>
+    <button class="nb" onclick="goSc('carrito')"><span class="ni">🛒</span>Carrito</button>
+    <button class="nb" onclick="goSc('pedidos')"><span class="ni">📦</span>Pedidos</button>
+    <button class="nb on" onclick="goSc('perfil')"><span class="ni">◎</span>Perfil</button>
+  </div>
+</div>
+
+<div id="s-admin" class="sc">
+  <div class="tb"><div class="tb-logo"><span style="font-size:18px">⚙️</span>Admin</div><div class="tb-r"><button class="ib" onclick="goSc('perfil')" style="font-size:18px">←</button></div></div>
+  <div class="admin-scroll">
+    <div class="stat-grid" id="adm-stats">
+      <div class="stat-card sc-card accent"><div class="sc-ico">📦</div><div class="sc-val" id="adm-pedidos">—</div><div class="sc-lbl">Pedidos totales</div></div>
+      <div class="stat-card sc-card accent"><div class="sc-ico">💰</div><div class="sc-val" id="adm-ventas">—</div><div class="sc-lbl">Ventas totales</div></div>
+      <div class="stat-card"><div class="sc-ico">🛍️</div><div class="sc-val" id="adm-prods">—</div><div class="sc-lbl">Productos</div></div>
+      <div class="stat-card"><div class="sc-ico">👥</div><div class="sc-val" id="adm-users">—</div><div class="sc-lbl">Usuarios</div></div>
+    </div>
+    <div class="admin-section">
+      <div class="sec-title">Agregar producto</div>
+      <div class="form-card">
+        <div class="f"><label>Nombre</label><input type="text" id="np-name" placeholder="Ej: Detergente Ariel 1kg"/></div>
+        <div class="f"><label>Categoría</label>
+          <select id="np-cat">
+            <option value="detergente">Detergente</option>
+            <option value="suavizante">Suavizante</option>
+            <option value="blanqueador">Blanqueador</option>
+            <option value="limpiador">Limpiador</option>
+            <option value="accesorios">Accesorios</option>
+            <option value="otros">Otros</option>
+          </select>
+        </div>
+        <div class="f"><label>Precio ($)</label><input type="number" id="np-price" placeholder="0.00" min="0"/></div>
+        <div class="f"><label>Precio anterior (oferta, opcional)</label><input type="number" id="np-old" placeholder="0.00" min="0"/></div>
+        <div class="f"><label>Descripción</label><textarea id="np-desc" placeholder="Descripción del producto..."></textarea></div>
+        <div class="f"><label>Emoji / ícono</label>
+          <div id="np-emoji-pick" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px"></div>
+        </div>
+        <div class="f"><label>Etiqueta</label>
+          <select id="np-tag">
+            <option value="new">Nuevo</option>
+            <option value="hot">Popular</option>
+            <option value="sale">Oferta</option>
+            <option value="">Sin etiqueta</option>
+          </select>
+        </div>
+        <div class="f"><label>Características (separadas por coma)</label><input type="text" id="np-feats" placeholder="1kg, Ropa de color, Fórmula líquida"/></div>
+        <button class="btn" onclick="addProduct()">Guardar producto</button>
+        <div class="err" id="np-err"></div>
+      </div>
+    </div>
+    <div class="admin-section">
+      <div class="sec-title">Productos en catálogo</div>
+      <div id="adm-prod-list"></div>
+    </div>
+    <div class="admin-section">
+      <div class="sec-title">Pedidos recientes</div>
+      <div id="adm-ped-list"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const DB="https://geomemo-7e46f-default-rtdb.firebaseio.com";
+const PROD_EMOJIS=["🧴","🧺","🫧","🧹","🧼","💧","🫙","🪣","✨","🌿","🫐","🌸","🍋","🌊","🌬️","🧽"];
+let CU=null,allProds=[],cart={},selCat="todos",detProd=null,detQty=1,selProdEmoji="🧴";
+const r=(p,m="GET",d)=>{const o={method:m,headers:{"Content-Type":"application/json"}};if(d)o.body=JSON.stringify(d);return fetch(`${DB}/${p}.json`,o).then(r=>r.json())};
+const rPut=(p,d)=>r(p,"PUT",d);const rPost=(p,d)=>r(p,"POST",d);const rPatch=(p,d)=>r(p,"PATCH",d);const rDel=(p)=>fetch(`${DB}/${p}.json`,{method:"DELETE"});
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return Math.abs(h).toString(16)}
+function init(n){return(n||"U").split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2)}
+function fmt(n){return"$"+parseFloat(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function ago(ts){const s=Math.floor((Date.now()-ts)/1000);if(s<60)return"ahora";if(s<3600)return Math.floor(s/60)+"min";if(s<86400)return Math.floor(s/3600)+"h";return new Date(ts).toLocaleDateString("es-MX",{day:"2-digit",month:"short"})}
+function setErr(m){document.getElementById("a-err").textContent=m;document.getElementById("a-ld").textContent=""}
+function setLd(m){document.getElementById("a-ld").textContent=m;document.getElementById("a-err").textContent=""}
+function swTab(t){
+  document.getElementById("f-li").style.display=t==="li"?"block":"none";
+  document.getElementById("f-rg").style.display=t==="rg"?"block":"none";
+  document.querySelectorAll(".tab").forEach((el,i)=>el.classList.toggle("on",(t==="li"&&i===0)||(t==="rg"&&i===1)));
+  setErr("");
+}
+async function doLogin(){
+  const email=document.getElementById("li-e").value.trim(),pass=document.getElementById("li-p").value;
+  if(!email||!pass){setErr("Llena los campos");return}
+  setLd("Verificando...");
+  try{
+    const users=await r("users");
+    if(!users){setErr("Usuario no encontrado");return}
+    const f=Object.entries(users).find(([k,u])=>u.email===email&&u.passwordHash===hash(pass));
+    if(!f){setErr("Correo o contraseña incorrectos");return}
+    CU={id:f[0],...f[1]};
+    await rPatch(`users/${CU.id}`,{lastLogin:Date.now()});
+    await loadCart();
+    enterApp();
+  }catch(e){setErr("Error de conexión — revisa reglas de Firebase")}
+}
+async function doReg(){
+  const name=document.getElementById("rg-n").value.trim(),tel=document.getElementById("rg-t").value.trim(),dir=document.getElementById("rg-d").value.trim(),email=document.getElementById("rg-e").value.trim(),pass=document.getElementById("rg-p").value;
+  if(!name||!email||!pass){setErr("Llena los campos obligatorios");return}
+  if(pass.length<6){setErr("Contraseña mínimo 6 caracteres");return}
+  setLd("Creando cuenta...");
+  try{
+    const users=await r("users")||{};
+    if(Object.values(users).some(u=>u.email===email)){setErr("Ese correo ya está registrado");return}
+    const id=uid();
+    const data={name,tel,direccion:dir,email,passwordHash:hash(pass),role:"cliente",createdAt:Date.now()};
+    await rPut(`users/${id}`,data);
+    CU={id,...data};cart={};
+    enterApp();
+  }catch(e){setErr("Error al guardar — revisa reglas de Firebase")}
+}
+function doLogout(){CU=null;cart={};allProds=[];goAuth()}
+function goAuth(){document.querySelectorAll(".sc").forEach(s=>s.classList.remove("on"));document.getElementById("s-auth").classList.add("on")}
+function goSc(n){
+  document.querySelectorAll(".sc").forEach(s=>s.classList.remove("on"));
+  document.getElementById("s-"+n).classList.add("on");
+  if(n==="tienda")loadTienda();
+  if(n==="carrito")renderCart();
+  if(n==="pedidos")loadPedidos();
+  if(n==="perfil")loadPerfil();
+  if(n==="admin")loadAdmin();
+}
+function enterApp(){
+  document.getElementById("top-av").textContent=CU.emoji||init(CU.name);
+  if(CU.role==="admin"){document.getElementById("admin-btn").style.display="block"}
+  goSc("tienda");
+}
+async function loadCart(){
+  const saved=await r(`carritos/${CU.id}`);
+  cart=saved&&typeof saved==="object"?saved:{};
+}
+async function saveCart(){
+  await rPut(`carritos/${CU.id}`,cart);
+  updateCartBadge();
+}
+function updateCartBadge(){
+  const total=Object.values(cart).reduce((s,i)=>s+(i.qty||0),0);
+  const badge=document.getElementById("cart-badge");
+  badge.textContent=total;
+  badge.style.display=total>0?"flex":"none";
+}
+async function loadTienda(){
+  const bar=document.getElementById("db-bar");
+  bar.className="sbar wait";bar.textContent="⏳ Conectando a Firebase...";
+  try{
+    const prods=await r("productos");
+    allProds=prods?Object.entries(prods).map(([k,v])=>({id:k,...v})):[];
+    if(!allProds.length){
+      await seedProds();
+      const p2=await r("productos");
+      allProds=p2?Object.entries(p2).map(([k,v])=>({id:k,...v})):[];
+    }
+    bar.className="sbar ok";bar.textContent=`✓ Firebase conectado · ${allProds.length} productos`;
+    buildCats();renderProds();updateCartBadge();
+  }catch(e){bar.className="sbar fail";bar.textContent="✗ Error — revisa las reglas de Firebase";document.getElementById("prod-grid").innerHTML=`<div class="empty"><div class="ei">🔌</div>Sin conexión</div>`}
+}
+async function seedProds(){
+  const defaults=[
+    {name:"Detergente Ariel líquido 1L",cat:"detergente",price:89,oldPrice:0,desc:"Fórmula avanzada para ropa de color y blanca. Elimina manchas difíciles con una sola lavada.",emoji:"🧴",tag:"hot",feats:["1 litro","Ropa de color y blanca","Aromatizante incluido"],stock:50},
+    {name:"Suavizante Downy 800ml",cat:"suavizante",price:65,oldPrice:80,desc:"Suavizante concentrado con aroma duradero hasta 12 semanas. Deja tu ropa suave y perfumada.",emoji:"🌸",tag:"sale",feats:["800ml","Aroma 12 semanas","Concentrado"],stock:40},
+    {name:"Blanqueador Cloralex 1L",cat:"blanqueador",price:35,oldPrice:0,desc:"Blanqueador multiusos para ropa blanca y desinfección del hogar.",emoji:"💧",tag:"new",feats:["1 litro","Ropa blanca","Desinfectante"],stock:60},
+    {name:"Detergente Roma en polvo 1kg",cat:"detergente",price:45,oldPrice:0,desc:"Detergente en polvo de alta espuma. Ideal para lavado a mano y lavadora.",emoji:"🫧",tag:"",feats:["1 kg","Lavado a mano","Alta espuma"],stock:80},
+    {name:"Cloro Macho 2L",cat:"blanqueador",price:28,oldPrice:0,desc:"Limpiador multiusos con poder blanqueador. Elimina bacterias y malos olores.",emoji:"🧽",tag:"",feats:["2 litros","Antibacterial","Multiusos"],stock:45},
+    {name:"Pinol pino 1L",cat:"limpiador",price:30,oldPrice:0,desc:"Desinfectante de pisos y superficies con aroma a pino fresco.",emoji:"🌿",tag:"",feats:["1 litro","Pisos y superficies","Aroma pino"],stock:55},
+  ];
+  for(const p of defaults){await rPost("productos",{...p,creadoEn:Date.now()})}
+}
+function buildCats(){
+  const cats=["todos",...new Set(allProds.map(p=>p.cat))];
+  const catNames={todos:"Todos",detergente:"Detergentes",suavizante:"Suavizantes",blanqueador:"Blanqueadores",limpiador:"Limpiadores",accesorios:"Accesorios",otros:"Otros"};
+  document.getElementById("cat-row").innerHTML=cats.map(c=>`<button class="cat-btn${c===selCat?" on":""}" onclick="setCat('${c}')">${catNames[c]||c}</button>`).join("");
+}
+function setCat(c){selCat=c;buildCats();renderProds()}
+function filterProds(){renderProds()}
+function renderProds(){
+  const q=(document.getElementById("search-inp")||{}).value||"";
+  const filtered=allProds.filter(p=>(selCat==="todos"||p.cat===selCat)&&(!q||p.name.toLowerCase().includes(q.toLowerCase())));
+  const tagMap={new:"new",hot:"hot",sale:"sale"};const tagLabel={new:"Nuevo",hot:"Popular",sale:"Oferta"};
+  document.getElementById("prod-grid").innerHTML=filtered.length?filtered.map(p=>`
+    <div class="prod-card" onclick="openDetalle('${p.id}')">
+      <div class="prod-img">${p.emoji||"🧴"}</div>
+      <div class="prod-body">
+        ${p.tag?`<div style="margin-bottom:4px"><span class="badge ${tagMap[p.tag]||"new"}">${tagLabel[p.tag]||p.tag}</span></div>`:""}
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-cat">${p.cat||""}</div>
+        <div style="display:flex;align-items:baseline;gap:4px"><span class="prod-price">${fmt(p.price)}</span>${p.oldPrice>0?`<span class="prod-old">${fmt(p.oldPrice)}</span>`:""}</div>
+        <button class="add-btn" onclick="event.stopPropagation();quickAdd('${p.id}')">+ Agregar</button>
+      </div>
+    </div>`).join(""):`<div class="empty" style="grid-column:1/-1"><div class="ei">🔍</div>Sin productos</div>`;
+}
+function openDetalle(id){
+  detProd=allProds.find(p=>p.id===id);if(!detProd)return;
+  detQty=1;
+  const tagLabel={new:"Nuevo",hot:"Popular",sale:"Oferta"};
+  document.getElementById("det-img").textContent=detProd.emoji||"🧴";
+  document.getElementById("det-name").textContent=detProd.name;
+  document.getElementById("det-price").textContent=fmt(detProd.price)+(detProd.oldPrice>0?" · antes "+fmt(detProd.oldPrice):"");
+  document.getElementById("det-desc").textContent=detProd.desc||"Sin descripción";
+  document.getElementById("det-qty").textContent=detQty;
+  const badge=document.getElementById("det-badge");
+  if(detProd.tag){badge.textContent=tagLabel[detProd.tag]||detProd.tag;badge.className="badge "+(detProd.tag||"new");badge.style.display="inline-block"}else{badge.style.display="none"}
+  document.getElementById("det-feats").innerHTML=(detProd.feats||[]).map(f=>`<span class="feat">${f}</span>`).join("");
+  goSc("detalle");
+}
+function chgQty(d){detQty=Math.max(1,detQty+d);document.getElementById("det-qty").textContent=detQty}
+async function addToCart(){
+  if(!detProd)return;
+  cart[detProd.id]={id:detProd.id,name:detProd.name,price:detProd.price,emoji:detProd.emoji||"🧴",qty:(cart[detProd.id]?.qty||0)+detQty};
+  await saveCart();goSc("tienda");
+}
+async function quickAdd(id){
+  const p=allProds.find(x=>x.id===id);if(!p)return;
+  cart[id]={id,name:p.name,price:p.price,emoji:p.emoji||"🧴",qty:(cart[id]?.qty||0)+1};
+  await saveCart();
+}
+async function removeFromCart(id){delete cart[id];await saveCart();renderCart()}
+function renderCart(){
+  const items=Object.values(cart);
+  const box=document.getElementById("cart-items");
+  if(!items.length){box.innerHTML=`<div class="empty"><div class="ei">🛒</div>Tu carrito está vacío</div>`;document.getElementById("cart-summary").innerHTML="";return}
+  box.innerHTML=items.map(i=>`<div class="cart-item">
+    <div class="cart-ico">${i.emoji||"🧴"}</div>
+    <div class="cart-info">
+      <div class="cart-name">${i.name}</div>
+      <div class="cart-qty">Cantidad: ${i.qty}</div>
+    </div>
+    <div class="cart-price">${fmt(i.price*i.qty)}</div>
+    <button class="del-btn" onclick="removeFromCart('${i.id}')">🗑️</button>
+  </div>`).join("");
+  const sub=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const env=sub>300?0:50;
+  document.getElementById("cart-summary").innerHTML=`<div class="cart-summary">
+    <div class="sum-row"><span>Subtotal</span><span class="sum-val">${fmt(sub)}</span></div>
+    <div class="sum-row"><span>Envío</span><span class="sum-val">${env===0?"Gratis":fmt(env)}</span></div>
+    ${env>0?`<div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:4px">Envío gratis en pedidos mayores a $300</div>`:""}
+    <div class="sum-row total"><span>Total</span><span class="sum-val">${fmt(sub+env)}</span></div>
+    <button class="btn" style="margin-top:12px" onclick="goCheckout()">Finalizar pedido 📦</button>
+  </div>`;
+}
+function goCheckout(){
+  const items=Object.values(cart);if(!items.length)return;
+  document.getElementById("co-dir").value=CU.direccion||"";
+  const sub=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const env=sub>300?0:50;
+  document.getElementById("co-resumen").innerHTML=`<b>${items.length} producto(s)</b> · Subtotal: ${fmt(sub)} · Envío: ${env===0?"Gratis":fmt(env)} · <b>Total: ${fmt(sub+env)}</b>`;
+  goSc("checkout");
+}
+async function placeOrder(){
+  const dir=document.getElementById("co-dir").value.trim();
+  const pay=document.getElementById("co-pay").value;
+  const notes=document.getElementById("co-notes").value.trim();
+  if(!dir){document.getElementById("co-err").textContent="Escribe tu dirección";return}
+  const items=Object.values(cart);
+  const sub=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const env=sub>300?0:50;
+  const order={userId:CU.id,userName:CU.name,userEmail:CU.email,items,subtotal:sub,envio:env,total:sub+env,direccion:dir,metodoPago:pay,notas:notes,estado:"pendiente",creadoEn:Date.now()};
+  try{
+    await rPost("pedidos",order);
+    await rPut(`carritos/${CU.id}`,{});
+    cart={};updateCartBadge();
+    document.getElementById("co-err").textContent="";
+    goSc("pedidos");
+  }catch(e){document.getElementById("co-err").textContent="Error al guardar — revisa Firebase"}
+}
+async function loadPedidos(){
+  const list=document.getElementById("ped-list");
+  list.innerHTML=`<div class="empty"><div class="ei">📦</div>Cargando...</div>`;
+  try{
+    const all=await r("pedidos");
+    const mine=all?Object.entries(all).filter(([k,v])=>v.userId===CU.id).sort((a,b)=>b[1].creadoEn-a[1].creadoEn):[];
+    if(!mine.length){list.innerHTML=`<div class="empty"><div class="ei">📦</div>Sin pedidos todavía.<br>¡Empieza a comprar!</div>`;return}
+    const stMap={pendiente:"pend",confirmado:"conf",enviado:"env",entregado:"done",cancelado:"canc"};
+    const stLabel={pendiente:"Pendiente",confirmado:"Confirmado",enviado:"Enviado",entregado:"Entregado",cancelado:"Cancelado"};
+    list.innerHTML=mine.map(([k,p])=>`<div class="ped-card">
+      <div class="ped-header"><span class="ped-id">Pedido #${k.slice(-6).toUpperCase()}</span><span class="badge ${stMap[p.estado]||"pend"}">${stLabel[p.estado]||p.estado}</span></div>
+      <div class="ped-items">${(p.items||[]).map(i=>`${i.emoji||"🧴"} ${i.name} ×${i.qty}`).join(" · ")}</div>
+      <div class="ped-footer"><span style="font-size:12px;color:var(--color-text-secondary)">${ago(p.creadoEn)} · ${p.metodoPago||""}</span><span class="ped-total">${fmt(p.total)}</span></div>
+    </div>`).join("");
+  }catch(e){list.innerHTML=`<div class="empty"><div class="ei">🔌</div>Error de conexión</div>`}
+}
+async function loadPerfil(){
+  document.getElementById("pr-av").textContent=init(CU.name);
+  document.getElementById("pr-nm").textContent=CU.name;
+  document.getElementById("pr-sub").textContent=CU.role==="admin"?"Administrador":"Cliente";
+  document.getElementById("pr-email").textContent=CU.email||"—";
+  document.getElementById("pr-tel").textContent=CU.tel||"—";
+  document.getElementById("pr-dir").textContent=CU.direccion||"—";
+  document.getElementById("pr-since").textContent=CU.createdAt?new Date(CU.createdAt).toLocaleDateString("es-MX",{day:"2-digit",month:"short",year:"numeric"}):"—";
+  document.getElementById("pr-cart").textContent=Object.values(cart).reduce((s,i)=>s+(i.qty||0),0);
+  if(CU.role==="admin")document.getElementById("admin-btn").style.display="block";
+  try{
+    const all=await r("pedidos");
+    const mine=all?Object.values(all).filter(p=>p.userId===CU.id):[];
+    document.getElementById("pr-npeds").textContent=mine.length;
+    const spend=mine.reduce((s,p)=>s+(p.total||0),0);
+    document.getElementById("pr-spend").textContent="$"+Math.round(spend).toLocaleString("es-MX");
+  }catch(e){}
+}
+async function loadAdmin(){
+  document.getElementById("np-emoji-pick").innerHTML=PROD_EMOJIS.map(e=>`<span style="font-size:26px;cursor:pointer;padding:4px;border-radius:8px;border:0.5px solid var(--color-border-tertiary)" onclick="selPEmoji(this,'${e}')">${e}</span>`).join("");
+  try{
+    const [all,users,prods]=await Promise.all([r("pedidos"),r("users"),r("productos")]);
+    const pedArr=all?Object.values(all):[];
+    const totalV=pedArr.reduce((s,p)=>s+(p.total||0),0);
+    document.getElementById("adm-pedidos").textContent=pedArr.length;
+    document.getElementById("adm-ventas").textContent="$"+Math.round(totalV).toLocaleString("es-MX");
+    document.getElementById("adm-prods").textContent=prods?Object.keys(prods).length:0;
+    document.getElementById("adm-users").textContent=users?Object.keys(users).length:0;
+    const prodArr=prods?Object.entries(prods).map(([k,v])=>({id:k,...v})):[];
+    document.getElementById("adm-prod-list").innerHTML=prodArr.map(p=>`<div class="prod-list-item"><div class="pli-ico">${p.emoji||"🧴"}</div><div class="pli-info"><div class="pli-name">${p.name}</div><div class="pli-price">${fmt(p.price)} · ${p.cat||""}</div></div><button class="pli-del" onclick="delProd('${p.id}')">🗑️</button></div>`).join("")||`<div class="empty">Sin productos</div>`;
+    const stMap={pendiente:"pend",confirmado:"conf",enviado:"env",entregado:"done",cancelado:"canc"};const stLabel={pendiente:"Pendiente",confirmado:"Confirmado",enviado:"Enviado",entregado:"Entregado",cancelado:"Cancelado"};
+    const pedidos5=pedArr.sort((a,b)=>b.creadoEn-a.creadoEn).slice(0,5);
+    document.getElementById("adm-ped-list").innerHTML=pedidos5.length?pedidos5.map(p=>`<div class="prod-list-item" style="flex-wrap:wrap;gap:6px"><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">${p.userName||"?"}</div><div style="font-size:12px;color:var(--color-text-secondary)">${ago(p.creadoEn)}</div></div><span class="badge ${stMap[p.estado]||"pend"}">${stLabel[p.estado]||p.estado}</span><span style="font-size:13px;font-weight:500;color:#1D9E75;margin-left:auto">${fmt(p.total)}</span></div>`).join(""):`<div class="empty">Sin pedidos</div>`;
+  }catch(e){}
+}
+function selPEmoji(el,e){document.querySelectorAll("#np-emoji-pick span").forEach(s=>s.style.background="");el.style.background="#E1F5EE";selProdEmoji=e}
+async function addProduct(){
+  const name=document.getElementById("np-name").value.trim();
+  const cat=document.getElementById("np-cat").value;
+  const price=parseFloat(document.getElementById("np-price").value)||0;
+  const oldPrice=parseFloat(document.getElementById("np-old").value)||0;
+  const desc=document.getElementById("np-desc").value.trim();
+  const tag=document.getElementById("np-tag").value;
+  const featsRaw=document.getElementById("np-feats").value;
+  const feats=featsRaw?featsRaw.split(",").map(f=>f.trim()).filter(Boolean):[];
+  const perr=document.getElementById("np-err");
+  if(!name||!price){perr.textContent="Nombre y precio son obligatorios";return}
+  perr.textContent="";
+  const prod={name,cat,price,oldPrice,desc,emoji:selProdEmoji,tag,feats,stock:99,creadoEn:Date.now()};
+  try{
+    await rPost("productos",prod);
+    document.getElementById("np-name").value="";document.getElementById("np-price").value="";document.getElementById("np-old").value="";document.getElementById("np-desc").value="";document.getElementById("np-feats").value="";
+    await loadAdmin();
+  }catch(e){perr.textContent="Error al guardar — revisa Firebase"}
+}
+async function delProd(id){
+  await rDel(`productos/${id}`);
+  await loadAdmin();
+}
+</script>
